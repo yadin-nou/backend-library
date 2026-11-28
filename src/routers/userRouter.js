@@ -6,6 +6,7 @@ import {
 import {
   getAllUsersController,
   getPrfileController,
+  setUserStatusController,
 } from "../controllers/userController.js";
 import { responseClient } from "../middleware/responseClient.js";
 
@@ -40,5 +41,11 @@ userRouter.get(
   userMiddleWare,
   adminAuthMiddleware,
   getAllUsersController,
+);
+userRouter.patch(
+  "/status",
+  userMiddleWare,
+  adminAuthMiddleware,
+  setUserStatusController,
 );
 export default userRouter;
