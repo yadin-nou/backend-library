@@ -1,5 +1,9 @@
 import { responseClient } from "../middleware/responseClient.js";
-import { updateBooks, updateManyBooks } from "../models/bookModel.js";
+import {
+  getAllBooks,
+  updateBooks,
+  updateManyBooks,
+} from "../models/bookModel.js";
 import {
   createBorrow,
   getBorrows,
@@ -113,12 +117,14 @@ export const returnBookController = async (req, res, next) => {
       });
       // console.log(update_book);
       if (update_book) {
+        const bookDetail = await getAllBooks(req.body._id);
         //send email to user
+        console.log(bookDetail);
         const obj = [
           {
-            thumbnail: update_book.imgURL,
-            bookTitle: update_book.title,
-            dueDate: updated_borrow.dueDate,
+            thumbnail: bookDetail.imgURL,
+            bookTitle: bookDetail.title,
+            dueDate: bookDetail.dueDate,
             returnedDate: Date.now(),
           },
         ];

@@ -106,7 +106,7 @@ export const sendUserEmailNotificationBorrowTemplate = ({
       <tr>
         <td style="padding:8px;border:1px solid #ddd;">${i + 1}</td>
         <td style="padding:8px;border:1px solid #ddd;">
-          <img src="${b.thumbnail}" alt="${b.bookTitle}" width="60" />
+          <img src="${process.env.URL_SERVER + "/" + b.thumbnail}" alt="${b.bookTitle}" width="60" />
         </td>
         <td style="padding:8px;border:1px solid #ddd;">${b.bookTitle}</td>
         <td style="padding:8px;border:1px solid #ddd;">
@@ -166,7 +166,7 @@ export const sendUserEmailNotificationReturnTemplate = ({
       <tr>
         <td style="padding:8px;border:1px solid #ddd;">${i + 1}</td>
         <td style="padding:8px;border:1px solid #ddd;">
-          <img src="${b.thumbnail}" alt="${b.bookTitle}" width="60" />
+          <img src="${process.env.URL_SERVER + "/" + b.thumbnail}" alt="${b.bookTitle}" width="60" />
         </td>
         <td style="padding:8px;border:1px solid #ddd;">${b.bookTitle}</td>
         <td style="padding:8px;border:1px solid #ddd;">
