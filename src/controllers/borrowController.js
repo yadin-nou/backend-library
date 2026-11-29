@@ -117,17 +117,19 @@ export const returnBookController = async (req, res, next) => {
       });
       // console.log(update_book);
       if (update_book) {
-        const bookDetail = await getAllBooks(req.body._id);
+        //console.log("body", req.body);
+        const bookDetail = await getAllBooks({ _id: req.body.bookId });
         //send email to user
-        console.log(bookDetail);
+        // console.log("Detail", bookDetail);
         const obj = [
           {
-            thumbnail: bookDetail.imgURL,
-            bookTitle: bookDetail.title,
-            dueDate: bookDetail.dueDate,
+            thumbnail: bookDetail[0].imgURL,
+            bookTitle: bookDetail[0].title,
+            dueDate: updated_borrow?.dueDate,
             returnedDate: Date.now(),
           },
         ];
+
         sendUserEmailNotificationReturnService({
           email,
           name: fName,

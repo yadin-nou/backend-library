@@ -7,6 +7,7 @@ export const addBook = (book) => {
 export const getAllBooks = (filter = {}) => {
   return bookSchema.find(filter).sort({ createdAt: -1 });
 };
+
 export const deleteBooks = (_ids) => {
   //return bookSchema.deleteMany({ _id: { $in: _ids } });
   return bookSchema.findByIdAndDelete(_ids);

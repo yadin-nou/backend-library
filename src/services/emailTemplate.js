@@ -103,10 +103,11 @@ export const sendUserEmailNotificationBorrowTemplate = ({
   const rows = book
     .map(
       (b, i) => `
+  
       <tr>
         <td style="padding:8px;border:1px solid #ddd;">${i + 1}</td>
         <td style="padding:8px;border:1px solid #ddd;">
-          <img src="${process.env.URL_SERVER + "/images/" + b.thumbnail.split("/")[2]}" alt="${b.bookTitle}" width="60" />
+          <img src="${process.env.URL_SERVER}/images/${b.thumbnail.split("/")[2]}" alt="${b.bookTitle}" width="60" />
         </td>
         <td style="padding:8px;border:1px solid #ddd;">${b.bookTitle}</td>
         <td style="padding:8px;border:1px solid #ddd;">
@@ -166,7 +167,7 @@ export const sendUserEmailNotificationReturnTemplate = ({
       <tr>
         <td style="padding:8px;border:1px solid #ddd;">${i + 1}</td>
         <td style="padding:8px;border:1px solid #ddd;">
-          <img src="${process.env.URL_SERVER + "/images/" + b.thumbnail.split("/")[2]}" alt="${b.bookTitle}" width="60" />
+          <img src=" ${process.env.URL_SERVER}/images/${b.thumbnail.split("/")[2]}" alt="${b.bookTitle}" width="60" />
           
         </td>
         <td style="padding:8px;border:1px solid #ddd;">${b.bookTitle}</td>
