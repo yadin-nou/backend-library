@@ -120,7 +120,7 @@ export const updateUserAvatarController = async (req, res, next) => {
     user.__v = undefined;
     if (user?._id) {
       //delete image file by path
-      console.log(user);
+      //console.log(user);
       deleteFile(user?.avatar);
       return responseClient({
         req,
