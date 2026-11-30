@@ -72,3 +72,21 @@ export const setUserStatusController = async (req, res, next) => {
     next(error);
   }
 };
+export const updateUserController = async (req, res, next) => {
+  try {
+    const { _id } = req.userInfo;
+    const { fName, lName, phone } = req.body;
+    const user = await updateUser({ _id }, { fName, lName, phone });
+    user.password = undefined;
+    user.refreshJWT = undefined;
+    user.__v = undefined;
+    return responseClient({
+      req,
+      res,
+      message: "User updated Successfully ",
+      payload: user,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
