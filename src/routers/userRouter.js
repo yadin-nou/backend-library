@@ -7,10 +7,12 @@ import {
   getAllUsersController,
   getPrfileController,
   setUserStatusController,
+  updateUserAvatarController,
   updateUserController,
   updateUserPasswordController,
 } from "../controllers/userController.js";
 import { responseClient } from "../middleware/responseClient.js";
+import { upload } from "../utils/multer.js";
 
 const userRouter = express.Router();
 
@@ -52,5 +54,11 @@ userRouter.patch(
 );
 userRouter.patch("/profile", userMiddleWare, updateUserController);
 userRouter.patch("/change-pwd", userMiddleWare, updateUserPasswordController);
+userRouter.patch(
+  "/avatar",
+  userMiddleWare,
+  upload.single("image"),
+  updateUserAvatarController,
+);
 
 export default userRouter;

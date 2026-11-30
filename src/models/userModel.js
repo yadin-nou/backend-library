@@ -22,3 +22,6 @@ export const updateUser = (filter, update) => {
     runValidators: true,
   });
 };
+export const updateUserAvatar = (filter, update) => {
+  return userSchema.findOneAndUpdate(filter, update);
+};

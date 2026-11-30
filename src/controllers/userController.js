@@ -3,9 +3,11 @@ import {
   getAllUsers,
   getUserByEmail,
   updateUser,
+  updateUserAvatar,
 } from "../models/userModel.js";
 import { sendUserEmailNotificationUpdatePasswordService } from "../services/emailService.js";
 import { comparePassword, hassPassword } from "../utils/bcrypt.js";
+import { deleteFile } from "../utils/fileUtils.js";
 
 export const getAllUsersController = async (req, res, next) => {
   try {
@@ -83,14 +85,59 @@ export const updateUserController = async (req, res, next) => {
     const { _id } = req.userInfo;
     const { fName, lName, phone } = req.body;
     const user = await updateUser({ _id }, { fName, lName, phone });
-    user.password = undefined;
-    user.refreshJWT = undefined;
-    user.__v = undefined;
+    //console.log(user);
+    if (user?._id) {
+      user.password = undefined;
+      user.refreshJWT = undefined;
+      user.__v = undefined;
+      return responseClient({
+        req,
+        res,
+        message: "User updated Successfully ",
+        payload: user,
+      });
+    }
     return responseClient({
       req,
       res,
-      message: "User updated Successfully ",
-      payload: user,
+      message: "Uable to Update User",
+      payload: {},
+      statusCode: 401,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateUserAvatarController = async (req, res, next) => {
+  try {
+    const { _id } = req.userInfo;
+    //console.log(req.file);
+    // if (req.file.length > 0) {
+    const user = await updateUserAvatar({ _id }, { avatar: req.file.path });
+    user.password = undefined;
+    user.refreshJWT = undefined;
+    user.__v = undefined;
+    if (user?._id) {
+      //delete image file by path
+      console.log(user);
+      deleteFile(user?.avatar);
+      return responseClient({
+        req,
+        res,
+        message: "User Avatar updated! ",
+        payload: user,
+      });
+    }
+    //}
+    const delFile = deleteFile(req.file.path);
+    console.log(delFile);
+    return responseClient({
+      req,
+      res,
+      message: "Uable to Update User",
+      payload: {},
+      statusCode: 401,
     });
   } catch (error) {
     next(error);

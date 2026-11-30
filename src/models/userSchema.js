@@ -36,6 +36,10 @@ const userSchema = new mongoose.Schema(
     refreshJWT: {
       type: String,
     },
+    avatar: {
+      type: String,
+      default: "",
+    },
   },
   {
     timestamps: true,
