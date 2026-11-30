@@ -1,5 +1,11 @@
 import { responseClient } from "../middleware/responseClient.js";
-import { getAllUsers, updateUser } from "../models/userModel.js";
+import {
+  getAllUsers,
+  getUserByEmail,
+  updateUser,
+} from "../models/userModel.js";
+import { sendUserEmailNotificationUpdatePasswordService } from "../services/emailService.js";
+import { comparePassword, hassPassword } from "../utils/bcrypt.js";
 
 export const getAllUsersController = async (req, res, next) => {
   try {
@@ -85,6 +91,51 @@ export const updateUserController = async (req, res, next) => {
       res,
       message: "User updated Successfully ",
       payload: user,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+export const updateUserPasswordController = async (req, res, next) => {
+  try {
+    const { email, fName } = req.userInfo;
+    //req.body.Currentpassword = hassPassword(req.body.Currentpassword);
+    req.body.password = hassPassword(req.body.password);
+    const { password, Currentpassword } = req.body;
+    let message = "Unable to change password";
+    // receieve the user data
+    const getUser = await getUserByEmail(email);
+    // console.log(getUser);
+    if (getUser?._id) {
+      const isMatch = comparePassword(Currentpassword, getUser.password);
+      if (isMatch) {
+        const user = await updateUser({ email: getUser.email }, { password });
+        if (user?._id) {
+          //send email
+          sendUserEmailNotificationUpdatePasswordService({
+            email,
+            name: fName,
+          });
+          return responseClient({
+            req,
+            res,
+            message: "Your passsword has been updated successfully!",
+          });
+        }
+        message = "Unable to change your password! Try again";
+      } else {
+        //password not match
+        message = "Your current Password not match! Please try again";
+      }
+    } else {
+      //can't get email in database
+      message = "User identity not found!";
+    }
+    responseClient({
+      req,
+      res,
+      message,
+      statusCode: 401,
     });
   } catch (error) {
     next(error);

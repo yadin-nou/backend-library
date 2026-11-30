@@ -8,6 +8,7 @@ import {
   getPrfileController,
   setUserStatusController,
   updateUserController,
+  updateUserPasswordController,
 } from "../controllers/userController.js";
 import { responseClient } from "../middleware/responseClient.js";
 
@@ -50,4 +51,6 @@ userRouter.patch(
   setUserStatusController,
 );
 userRouter.patch("/profile", userMiddleWare, updateUserController);
+userRouter.patch("/change-pwd", userMiddleWare, updateUserPasswordController);
+
 export default userRouter;
