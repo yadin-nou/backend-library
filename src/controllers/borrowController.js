@@ -80,14 +80,14 @@ export const getAllBorrowsController = async (req, res, next) => {
       responseClient({
         req,
         res,
-        message: "Here is the borrow lists",
+        message: " ",
         payload: borrows,
       });
     } else {
       responseClient({
         req,
         res,
-        message: "Borrow list errors!",
+        message: " ",
         statusCode: 401,
       });
     }
