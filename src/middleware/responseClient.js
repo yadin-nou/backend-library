@@ -23,6 +23,7 @@ export const responseClient = ({
       payload,
     });
   };
+  if (statusCode === 204 || statusCode === 304) statusCode = 200;
   //status code between 200 to 300 is success response, otherwise, is error response
   if (statusCode >= 200 && statusCode < 300) {
     return req.success();

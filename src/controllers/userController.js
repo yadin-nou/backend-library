@@ -100,7 +100,7 @@ export const updateUserController = async (req, res, next) => {
     return responseClient({
       req,
       res,
-      message: "Uable to Update User",
+      message: "Unable to Update User",
       payload: {},
       statusCode: 401,
     });

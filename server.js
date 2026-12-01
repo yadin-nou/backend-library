@@ -47,6 +47,7 @@ app.get("/", (req, res) => {
 app.use(authRouterLink, authRouter);
 
 //use this error to catch as global
+
 app.use(errorHandler);
 
 dbConfig()
