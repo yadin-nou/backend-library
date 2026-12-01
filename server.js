@@ -18,6 +18,7 @@ const authRouterLink = "/api/v1/auth";
 const borrowRouterLink = "/api/v1/borrows";
 const reviewRouterLink = "/api/v1/reviews";
 const frontEndLINK = process.env.URL_FRONTEND;
+console.log("CORS allowed origin:", frontEndLINK);
 const corsOptions = {
   origin: [
     frontEndLINK, // no trailing slash
