@@ -178,7 +178,7 @@ export const updateUserPasswordController = async (req, res, next) => {
       //can't get email in database
       message = "User identity not found!";
     }
-    responseClient({
+    return responseClient({
       req,
       res,
       message,
