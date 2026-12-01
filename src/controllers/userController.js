@@ -112,7 +112,7 @@ export const updateUserController = async (req, res, next) => {
 export const updateUserAvatarController = async (req, res, next) => {
   try {
     const { _id } = req.userInfo;
-    //console.log(req.file);
+    console.log(req.file);
     // if (req.file.length > 0) {
     const user = await updateUserAvatar({ _id }, { avatar: req.file.path });
     user.password = undefined;
