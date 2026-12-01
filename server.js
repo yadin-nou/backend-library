@@ -17,16 +17,15 @@ const bookRouteLink = "/api/v1/book";
 const authRouterLink = "/api/v1/auth";
 const borrowRouterLink = "/api/v1/borrows";
 const reviewRouterLink = "/api/v1/reviews";
-const serverLINK = process.env.URL_SERVER;
+const frontEndLINK = process.env.URL_FRONTEND;
 const corsOptions = {
   origin: [
-    serverLINK, // no trailing slash
+    frontEndLINK, // no trailing slash
   ],
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   optionsSuccessStatus: 204,
 };
-
 //app.use(cors());
 app.use(cors(corsOptions)); // must come BEFORE express.json(), auth and routes
 app.use(morgan("tiny"));
