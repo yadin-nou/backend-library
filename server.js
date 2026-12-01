@@ -20,9 +20,7 @@ const reviewRouterLink = "/api/v1/reviews";
 const frontEndLINK = process.env.URL_FRONTEND;
 console.log("CORS allowed origin:", frontEndLINK);
 const corsOptions = {
-  origin: [
-    frontEndLINK, // no trailing slash
-  ],
+  origin: [frontEndLINK],
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   optionsSuccessStatus: 204,
