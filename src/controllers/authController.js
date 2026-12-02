@@ -26,18 +26,20 @@ export const inserNewUser = async (req, res, next) => {
   const front_url = process.env.URL_FRONTEND;
   try {
     // to do signup process
-    // console.log(req.body);
+    console.log(req.body);
     const { password } = req.body;
     // encrypt the password
     req.body.password = hassPassword(password);
     // receieve the user data
     const user = await createNewUser(req.body);
+    let session = {};
     if (user?._id) {
-      let session = await createNewSession({
+      console.log(user);
+      session = await createNewSession({
         token: uuidv4(),
-        association: user.email,
+        association: user?.email,
       });
-      //console.log(session);
+      console.log(session);
 
       if (session?._id) {
         const url =
@@ -139,12 +141,12 @@ export const activateUser = async (req, res, next) => {
   const front_url = process.env.URL_FRONTEND;
   try {
     const { sessionId, t } = req.body;
-    //console.log(req.body);
+
     const result = await deleteSession({
       _id: sessionId,
       token: t,
     });
-    //console.log(result, "avtive user");
+    // console.log(result, "after delete");
     // after delete successfull server response back with data have been deleted
     // so we can catch up association field which contain email.
 
@@ -156,21 +158,24 @@ export const activateUser = async (req, res, next) => {
       );
 
       if (user?._id) {
-        // console.log(user.email, user.fName);
+        //console.log("after update active user", user.email, user.fName);
         const activateID = await userAccountActivatedNotificationEmail({
           email: user.email,
           name: user.fName,
           url: front_url + "/login",
         });
+        const message = "Your email has been activated!";
+        return responseClient({ req, res, message });
       } else {
-        console.log("No user matched for email:", result.association);
+        //console.log("No user matched for email:", result.association);
+        await updateUser({ email: result.association }, { status: "inactive" });
+        const message = "No user matched for email";
+        return responseClient({ req, res, message });
       }
-      const message = "Your email has been activated!";
-      responseClient({ req, res, message });
     } else {
       const message = "Your session has expired";
       const statusCode = 400;
-      responseClient({ req, res, message, statusCode });
+      return responseClient({ req, res, message, statusCode });
     }
   } catch (error) {
     next(error);
