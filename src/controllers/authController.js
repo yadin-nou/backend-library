@@ -146,7 +146,7 @@ export const activateUser = async (req, res, next) => {
       _id: sessionId,
       token: t,
     });
-    // console.log(result, "after delete");
+    console.log(result, "after delete");
     // after delete successfull server response back with data have been deleted
     // so we can catch up association field which contain email.
 
